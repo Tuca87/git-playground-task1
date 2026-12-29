@@ -11,3 +11,5 @@ Predicción: en notes.js renombré la variable `notes` a `allNotes` en el comand
 - El cambio de 15 a 150 en `lib/config.js`.
 
 El resumen detectó el cambio inesperado que hice a mano (`store` a `stores` en `notes.js`), aunque no fue del todo a ciegas: el editor avisó a Claude de que el archivo había cambiado. El cambio de `lib/config.js` lo hizo Claude a petición mía.
+
+**Antes de subir el código:** se revirtió `stores` a `store` para que `add`, `list` y `delete` funcionen. El valor 150 de `lib/config.js` se mantiene como edición inesperada del ejercicio.
