@@ -2,12 +2,10 @@ Predicción: en notes.js renombré la variable `notes` a `allNotes` en el comand
 
 ## Resumen de Claude
 
-**Cambios sin commit:**
-- **`notes.js`** (modificado): en el `case "list"`, renombré la variable `notes` a `allNotes` en sus tres usos.
-- **`notes.md`** (nuevo, sin seguimiento): contiene la línea con la predicción.
+- **`notes.js`:** en el comando `list`, la variable `notes` pasa a llamarse `allNotes`, cambia el mensaje de lista vacía y se muestra el total de notas al final.
+- **`lib/store.js`:** se añade y exporta la función `count()`, que devuelve el número de notas.
+- **`lib/config.js`:** `SESSION_TIMEOUT_MINUTES` pasa de 15 a 150.
 
-**Cambios que parezcan accidentales:** no veo ninguno. El diff de `notes.js` contiene solo el cambio de nombre que pediste, sin líneas ni archivos adicionales modificados. La revisión no cubre los archivos que Git ignora, como `notes.json`.
+**Parece accidental:** el cambio de `lib/config.js`. Multiplica por diez el tiempo antes de que se bloquee la sesión y no tiene relación con los demás cambios.
 
-El README menciona un cambio accidental ("stray change") que este resumen debería detectar. Si ese paso te pedía hacer una edición extra a mano, no aparece en el diff: comprueba que la hayas guardado.
-
-El resumen no detectó ningún cambio inesperado: el diff revisado solo mostraba el cambio de nombre en `notes.js`.
+El resumen señaló el cambio inesperado (15 a 150 en `lib/config.js`), pero no fue una prueba a ciegas: Claude hizo esa edición a petición mía y escribió también el resumen. La predicción es anterior a las ediciones de `lib/` y a las dos últimas de `notes.js`.
