@@ -2,10 +2,12 @@ Predicción: en notes.js renombré la variable `notes` a `allNotes` en el comand
 
 ## Resumen de Claude
 
-- **`notes.js`:** en el comando `list`, la variable `notes` pasa a llamarse `allNotes`, cambia el mensaje de lista vacía y se muestra el total de notas al final.
-- **`lib/store.js`:** se añade y exporta la función `count()`, que devuelve el número de notas.
+- **`notes.js`:** `notes` pasa a `allNotes`; la constante `store` pasa a `stores`, pero solo en parte; cambia el mensaje de lista vacía y se muestra el total de notas.
+- **`lib/store.js`:** se añade y exporta la función `count()`.
 - **`lib/config.js`:** `SESSION_TIMEOUT_MINUTES` pasa de 15 a 150.
 
-**Parece accidental:** el cambio de `lib/config.js`. Multiplica por diez el tiempo antes de que se bloquee la sesión y no tiene relación con los demás cambios.
+**Parece accidental:**
+- El renombrado incompleto de `store` a `stores`: `store.count()` y `store.remove(id)` usan un nombre que ya no existe, así que `list` (cuando hay notas) y `delete` fallarían con `ReferenceError`.
+- El cambio de 15 a 150 en `lib/config.js`.
 
-El resumen señaló el cambio inesperado (15 a 150 en `lib/config.js`), pero no fue una prueba a ciegas: Claude hizo esa edición a petición mía y escribió también el resumen. La predicción es anterior a las ediciones de `lib/` y a las dos últimas de `notes.js`.
+El resumen detectó el cambio inesperado que hice a mano (`store` a `stores` en `notes.js`), aunque no fue del todo a ciegas: el editor avisó a Claude de que el archivo había cambiado. El cambio de `lib/config.js` lo hizo Claude a petición mía.
